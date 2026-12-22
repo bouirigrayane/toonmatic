@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400" shape-rendering="crispEdges" role="img" aria-label="Mat ToonMatic EN pixel">
+  <rect width="400" height="400" fill="#38BDF8"/>
+  <!-- pixel steps of 20 -->
+  <!-- body -->
+  <rect x="100" y="280" width="200" height="120" fill="#0B1B33"/>
+  <rect x="160" y="340" width="80" height="16" fill="#FF7A1A"/>
+  <rect x="180" y="300" width="40" height="40" fill="#FFFFFF"/>
+  <!-- head -->
+  <rect x="120" y="120" width="160" height="160" fill="#FFC99B"/>
+  <!-- hair -->
+  <rect x="120" y="140" width="160" height="20" fill="#1F130B"/>
+  <rect x="140" y="160" width="40" height="20" fill="#1F130B"/>
+  <rect x="220" y="160" width="40" height="20" fill="#1F130B"/>
+  <!-- cap -->
+  <rect x="120" y="80" width="160" height="60" fill="#0B1B33"/>
+  <rect x="280" y="120" width="60" height="20" fill="#245BFF"/>
+  <rect x="180" y="100" width="40" height="20" fill="#FF7A1A"/>
+  <rect x="340" y="100" width="20" height="20" fill="#FFD166"/>
+  <!-- eyes -->
+  <rect x="160" y="200" width="20" height="40" fill="#141414"/>
+  <rect x="220" y="200" width="20" height="40" fill="#141414"/>
+  <rect x="160" y="200" width="20" height="20" fill="#FFFFFF" opacity="0.9"/>
+  <rect x="220" y="200" width="20" height="20" fill="#FFFFFF" opacity="0.9"/>
+  <!-- mouth smile pixel -->
+  <rect x="180" y="240" width="40" height="20" fill="#8A3B12"/>
+  <rect x="160" y="260" width="20" height="20" fill="#8A3B12"/>
+  <rect x="220" y="260" width="20" height="20" fill="#8A3B12"/>
+  <!-- cheeks -->
+  <rect x="140" y="240" width="20" height="20" fill="#FF9E9E"/>
+  <rect x="240" y="240" width="20" height="20" fill="#FF9E9E"/>
+  <!-- arm + remote -->
+  <rect x="300" y="260" width="20" height="60" fill="#0B1B33"/>
+  <rect x="320" y="240" width="20" height="20" fill="#FFC99B"/>
+  <rect x="320" y="180" width="40" height="60" fill="#245BFF"/>
+  <rect x="340" y="200" width="20" height="20" fill="#FF7A1A"/>
+  <!-- sparkles -->
+  <rect x="60" y="80" width="20" height="20" fill="#FFD166"/>
+  <rect x="40" y="100" width="20" height="20" fill="#FFD166"/>
+  <rect x="80" y="100" width="20" height="20" fill="#FFD166"/>
+  <rect x="60" y="120" width="20" height="20" fill="#FFD166"/>
+  <rect x="60" y="100" width="20" height="20" fill="#38BDF8"/>
+</svg>

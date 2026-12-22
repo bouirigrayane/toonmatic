@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400" role="img" aria-label="Mat ToonMatic FR">
+  <defs><clipPath id="c"><circle cx="200" cy="200" r="196"/></clipPath></defs>
+  <g clip-path="url(#c)">
+    <rect width="400" height="400" fill="#38BDF8"/>
+    <circle cx="322" cy="78" r="42" fill="#7DD3FC"/>
+    <circle cx="58" cy="330" r="58" fill="#7DD3FC"/>
+    <!-- body hoodie -->
+    <path d="M92 400 L108 288 Q200 250 292 288 L308 400 Z" fill="#0B1B33"/>
+    <path d="M92 400 L108 288 Q200 250 292 288 L308 400 Z" fill="none"/>
+    <rect x="150" y="322" width="100" height="14" rx="7" fill="#FF7A1A"/>
+    <path d="M176 286 L200 306 L224 286 L216 336 L184 336 Z" fill="#FFFFFF"/>
+    <!-- neck/head -->
+    <rect x="182" y="238" width="36" height="34" rx="10" fill="#F2B183"/>
+    <circle cx="200" cy="172" r="84" fill="#FFC99B"/>
+    <!-- ears -->
+    <circle cx="117" cy="180" r="16" fill="#FFC99B"/><circle cx="283" cy="180" r="16" fill="#FFC99B"/>
+    <!-- cap backwards -->
+    <path d="M116 152 Q200 58 284 152 L284 168 Q200 128 116 168 Z" fill="#0B1B33"/>
+    <path d="M284 154 Q338 148 344 176 Q318 186 284 182 Z" fill="#245BFF"/>
+    <rect x="112" y="150" width="176" height="26" rx="13" fill="#13294B"/>
+    <!-- cap play logo -->
+    <circle cx="200" cy="112" r="21" fill="#FF7A1A"/>
+    <polygon points="193,101 214,112 193,123" fill="#FFFFFF"/>
+    <!-- hair fringe -->
+    <path d="M126 158 Q150 138 172 158 Q192 140 214 158 Q238 140 262 158 L262 172 Q200 146 138 172 Z" fill="#1F130B"/>
+    <!-- eyes -->
+    <ellipse cx="168" cy="188" rx="11" ry="17" fill="#141414"/>
+    <ellipse cx="232" cy="188" rx="11" ry="17" fill="#141414"/>
+    <circle cx="172" cy="182" r="4" fill="#FFFFFF"/><circle cx="236" cy="182" r="4" fill="#FFFFFF"/>
+    <!-- brows -->
+    <path d="M152 164 Q168 156 184 164" stroke="#1F130B" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <path d="M216 164 Q232 156 248 164" stroke="#1F130B" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <!-- nose + smile + cheeks -->
+    <path d="M200 196 Q208 208 198 214" stroke="#D98A5B" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <path d="M168 224 Q200 250 232 224" stroke="#8A3B12" stroke-width="7" fill="none" stroke-linecap="round"/>
+    <ellipse cx="142" cy="212" rx="16" ry="10" fill="#FF9E9E" opacity="0.75"/>
+    <ellipse cx="258" cy="212" rx="16" ry="10" fill="#FF9E9E" opacity="0.75"/>
+    <!-- arm + remote with play -->
+    <path d="M286 306 Q338 292 352 252" stroke="#0B1B33" stroke-width="34" fill="none" stroke-linecap="round"/>
+    <circle cx="356" cy="246" r="17" fill="#FFC99B"/>
+    <g transform="rotate(14 356 246)">
+      <rect x="334" y="208" width="44" height="74" rx="12" fill="#245BFF"/>
+      <polygon points="348,230 370,245 348,260" fill="#FF7A1A"/>
+      <circle cx="356" cy="269" r="5" fill="#FFFFFF"/>
+    </g>
+    <!-- sparkles -->
+    <polygon points="74,92 80,108 96,114 80,120 74,136 68,120 52,114 68,108" fill="#FFD166"/>
+    <polygon points="330,300 335,312 347,317 335,322 330,334 325,322 313,317 325,312" fill="#FFD166"/>
+  </g>
+</svg>

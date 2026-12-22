@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 80" width="340" height="80" role="img" aria-label="ToonMatic">
+  <rect width="340" height="80" rx="16" fill="#07111F"/>
+  <text x="18" y="54" font-family="Montserrat, Arial, sans-serif" font-weight="900" font-size="36" fill="#FFFFFF">t</text>
+  <circle cx="74" cy="40" r="16" fill="#245BFF"/>
+  <polygon points="69,31 85,40 69,49" fill="#FF7A1A"/>
+  <text x="94" y="54" font-family="Montserrat, Arial, sans-serif" font-weight="900" font-size="36" fill="#FFFFFF">nmatic</text>
+  <text x="18" y="70" font-family="Inter, Arial, sans-serif" font-size="10" letter-spacing="3" fill="#2DD4FF">AUTO VIDEO PILOT</text>
+</svg>

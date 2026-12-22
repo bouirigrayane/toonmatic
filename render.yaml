@@ -1,0 +1,28 @@
+services:
+  - type: web
+    name: toonmatic
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --bind 127.0.0.1:5002 --workers 2 --timeout 60 & python front.py
+    healthCheckPath: /
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.0
+      - key: TOKEN_SECRET
+        generateValue: true
+      - key: ADMIN_USER
+        value: admin
+      - key: ADMIN_PASSWORD
+        generateValue: true
+      - key: SUPABASE_URL
+        value: https://xyubjzigmkalgwqlninf.supabase.co
+      - key: SUPABASE_SERVICE_KEY
+        sync: false
+      - key: WHOP_FR_URL
+        value: https://whop.com/toonmatic/tes-videos-animees-en-pilote-auto
+      - key: WHOP_WEBHOOK_SECRET
+        sync: false
+      - key: RESEND_API_KEY
+        sync: false
+      - key: EMAIL_FROM
+        sync: false

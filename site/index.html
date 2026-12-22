@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ToonMatic — Des vidéos animées qui se font et se publient toutes seules.</title>
+<meta name="description" content="<b>Une appli sur ton ordi, Mac ou Windows.</b> Tu choisis ton style : elle trouve le sujet, écrit, dessine, monte et publie sur tes comptes, même ton ordi éteint.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:"Nunito",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#f6f2ee;line-height:1.55;overflow-x:hidden;
+ background-color:#144cb4;
+ background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1.4px),linear-gradient(180deg,#3a86f2 0%,#2165da 30%,#164db6 58%,#0e368c 82%,#0a1d4d 118%);
+ background-size:24px 24px,100% 100%}
+::selection{background:#f97316;color:#1c0a02}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px;position:relative}
+a{text-decoration:none;color:inherit}
+.grad-o{background:linear-gradient(100deg,#ff8a3d,#ffb547);-webkit-background-clip:text;background-clip:text;color:transparent}
+/* Barre lancement */
+.topbar{background:#0a1d4d;color:#dbe7ff;text-align:center;padding:8px 14px;font-size:13px;font-weight:700;position:relative;z-index:70}
+.topbar .flame{display:inline-block;vertical-align:-3px;margin-right:7px}
+.cd{display:inline-flex;gap:5px;margin-left:10px;vertical-align:middle}
+.cd span{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.22);border-radius:7px;padding:2px 7px;font-weight:900;color:#fff;font-size:12.5px;min-width:44px;text-align:center}
+.cd small{font-size:9px;color:#9db9ec;font-weight:700;margin-left:2px}
+/* Nav */
+.navwrap{position:fixed;top:48px;left:0;right:0;z-index:60;transition:top .25s}
+body.scrolled .navwrap{top:10px}
+.navbar{max-width:1120px;margin:0 auto;padding:0 22px}
+.navbar-in{display:flex;align-items:center;justify-content:space-between;gap:14px;background:rgba(255,255,255,.13);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.32);border-radius:999px;padding:8px 8px 8px 24px;box-shadow:0 14px 36px rgba(6,16,58,.35)}
+.logo{font-family:"Baloo 2","Nunito",sans-serif;font-weight:800;font-size:24px;letter-spacing:-.03em;color:#fff}
+.logo .dot{color:#ffb547}
+.links{display:flex;gap:26px;font-size:14.5px;color:#e6efff;font-weight:600}
+.links a:hover{color:#fff;text-decoration:underline}
+.navright{display:flex;gap:8px;align-items:center}
+.langbtn{border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.1);border-radius:999px;padding:8px 14px;font-weight:800;font-size:12.5px;color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-family:"Baloo 2","Nunito",sans-serif;font-weight:700;border-radius:999px;padding:14px 26px;font-size:15.5px;transition:.18s;border:1px solid transparent;cursor:pointer;text-align:center}
+.btn-orange{background:linear-gradient(135deg,#c2410c 0%,#f97316 48%,#ffa45c 100%);color:#1c0a02;box-shadow:0 14px 34px rgba(249,115,22,.45),inset 0 1px 0 rgba(255,255,255,.55)}
+.btn-orange:hover{transform:translateY(-2px);box-shadow:0 20px 42px rgba(249,115,22,.55),inset 0 1px 0 rgba(255,255,255,.55)}
+.btn-glass{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.38);color:#fff;backdrop-filter:blur(8px)}
+.btn-glass:hover{background:rgba(255,255,255,.24)}
+.navcta{padding:10px 22px;font-size:14px}
+/* Hero */
+.hero{padding:150px 0 30px;text-align:center;position:relative}
+.func{color:#cfe2ff;font-size:13px;font-weight:700;letter-spacing:.04em;margin-bottom:12px}
+.socials{display:flex;justify-content:center;gap:10px;margin-bottom:18px}
+.soc{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 24px rgba(6,16,58,.4);border:1px solid rgba(255,255,255,.35)}
+.soc svg{width:23px;height:23px}
+.creator{display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.34);backdrop-filter:blur(10px);border-radius:999px;padding:6px 20px 6px 7px;font-size:12px;font-weight:800;letter-spacing:.13em;color:#fff;margin-bottom:26px}
+.creator img{width:32px;height:32px;border-radius:50%;object-fit:cover;object-position:top center;border:2px solid rgba(255,255,255,.7)}
+h1{font-family:"Baloo 2","Nunito",system-ui,sans-serif;font-weight:800;letter-spacing:-.025em;line-height:1.06;font-size:clamp(38px,6.2vw,66px);max-width:900px;margin:0 auto 20px;text-shadow:0 3px 18px rgba(6,16,58,.25)}
+.hero-sub{color:#e2edff;font-size:clamp(15.5px,1.9vw,18px);max-width:640px;margin:0 auto 26px}
+.hero-sub b{color:#fff}
+.watchpill{display:inline-flex;align-items:center;gap:11px;background:rgba(10,29,77,.55);border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:8px 24px 8px 9px;font-weight:800;font-size:15px;color:#fff;backdrop-filter:blur(8px);transition:.18s;margin-bottom:34px}
+.watchpill:hover{background:rgba(10,29,77,.75);transform:translateY(-1px)}
+.playc{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#f97316,#ffa45c);display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;box-shadow:0 0 0 0 rgba(255,150,60,.55);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 11px rgba(255,150,60,0)}100%{box-shadow:0 0 0 0 rgba(255,150,60,0)}}
+/* Vidéo hero */
+.vidzone{position:relative;max-width:920px;margin:0 auto}
+.vidframe{position:relative;border-radius:26px;overflow:hidden;border:1px solid rgba(255,255,255,.35);box-shadow:0 40px 100px rgba(4,12,44,.55);background:#000}
+.vidframe video{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.vidframe .corner{position:absolute;top:14px;left:14px;background:rgba(255,255,255,.92);border-radius:9px;padding:6px 8px;display:flex}
+.matcard{position:absolute;left:-38px;bottom:-34px;width:158px;border-radius:20px;overflow:hidden;border:2px solid rgba(255,255,255,.75);box-shadow:0 24px 54px rgba(4,12,44,.55);transform:rotate(-4deg);z-index:4;background:#0a1d4d;animation:floaty 5.5s ease-in-out infinite}
+.matcard img{width:100%;height:150px;object-fit:cover;object-position:top center;display:block}
+.matcard .mc-cap{padding:8px 11px;font-size:11.5px;font-weight:800;color:#fff;background:rgba(8,12,22,.92)}
+.matcard .mc-cap small{display:block;color:#b9c9e8;font-weight:600;font-size:10.5px}
+@keyframes floaty{0%,100%{transform:rotate(-4deg) translateY(0)}50%{transform:rotate(-2deg) translateY(-9px)}}
+.floatico{position:absolute;z-index:5;display:flex;align-items:center;justify-content:center;box-shadow:0 16px 36px rgba(4,12,44,.5)}
+.f-tiktok{left:-26px;bottom:64px;width:56px;height:56px;border-radius:16px;background:#0b0b0c;transform:rotate(-8deg)}
+.f-yt{right:-22px;top:44px;width:56px;height:56px;border-radius:16px;background:#ff0033;transform:rotate(7deg)}
+.f-ball{right:12%;top:-18px;width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 35% 32%,#ffb547,#f97316 70%)}
+.f-star{left:6%;top:-26px;width:44px;height:44px}
+.hero-ctas{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:58px}
+.trustpills{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+.trustpills span{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:8px 17px;font-size:13.5px;font-weight:700;color:#eaf2ff}
+.trustpills span:before{content:"✓";color:#3ecf74;font-weight:900;margin-right:8px}
+/* Sections */
+section.block{padding:88px 0}
+.kicker{display:inline-block;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.1);border-radius:999px;padding:6px 18px;font-size:11.5px;font-weight:900;letter-spacing:.18em;text-transform:uppercase;color:#dbe9ff;margin-bottom:18px}
+.kwrap{text-align:center}
+h2{font-family:"Baloo 2","Nunito",system-ui,sans-serif;font-weight:800;letter-spacing:-.025em;line-height:1.1;font-size:clamp(32px,4.8vw,50px);text-align:center;max-width:820px;margin:0 auto 14px}
+.lead2{color:#c9ddff;text-align:center;max-width:640px;margin:0 auto 44px;font-size:16.5px}
+.glass{background:linear-gradient(160deg,rgba(255,255,255,.17),rgba(255,255,255,.07));border:1px solid rgba(255,255,255,.3);border-radius:22px;backdrop-filter:blur(8px);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 18px 44px rgba(6,16,58,.25)}
+/* Business */
+.bizgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.bizcard{padding:26px;display:flex;flex-direction:column}
+.bizlabel{align-self:flex-start;background:linear-gradient(135deg,#c2410c,#f97316 55%,#ffa45c);color:#1c0a02;font-size:11px;font-weight:900;letter-spacing:.1em;border-radius:999px;padding:5px 13px;margin-bottom:16px}
+.bizcard h3{font-size:21px;line-height:1.22;margin-bottom:10px;letter-spacing:-.01em}
+.bizcard p{color:#d3e4ff;font-size:14.5px;flex:1}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.chips span{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:6px 13px 6px 9px;font-size:13px;font-weight:700;display:inline-flex;align-items:center;gap:7px}
+.chips i{width:17px;height:17px;border-radius:50%;background:linear-gradient(135deg,#f97316,#ffb547);color:#1c0a02;font-style:normal;font-size:10px;font-weight:900;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.ringzone{display:flex;align-items:center;gap:18px;margin-top:22px}
+.ring{width:92px;height:92px;border-radius:50%;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;background:conic-gradient(#f97316 0 88%,rgba(255,255,255,.18) 88% 100%);position:relative}
+.ring:before{content:"";position:absolute;inset:8px;border-radius:50%;background:transparent}
+.ring b{position:relative;font-size:26px;line-height:1}
+.ring small{position:relative;font-size:9.5px;color:#c9ddff;font-weight:700}
+.ringzone .rz-t{font-size:15px;color:#eaf2ff}.ringzone .rz-t b{color:#fff;font-size:19px}
+.minibars{display:flex;align-items:flex-end;gap:16px;margin-top:24px;height:64px}
+.minibars div{flex:1;text-align:center}
+.minibars i{display:block;border-radius:8px 8px 0 0;background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.35);border-bottom:none;margin:0 auto}
+.minibars .hot i{background:linear-gradient(180deg,#ffb547,#f97316);border-color:transparent}
+.minibars span{font-size:11px;color:#c9ddff;font-weight:700;display:block;margin-top:7px}
+/* Étapes */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:22px}
+.stepc{padding:26px}
+.num{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#c2410c,#f97316 55%,#ffa45c);color:#1c0a02;font-weight:900;font-size:18px;display:flex;align-items:center;justify-content:center;margin-bottom:16px;box-shadow:0 10px 22px rgba(249,115,22,.4)}
+.stepc h3{font-size:20px;margin-bottom:8px}
+.stepc p{color:#d3e4ff;font-size:14.5px}
+/* Mockup appli */
+.appmock{background:#0d0b0a;border:1px solid rgba(255,255,255,.16);border-radius:24px;box-shadow:0 34px 80px rgba(3,8,30,.55);overflow:hidden;text-align:left}
+.am-top{display:flex;align-items:center;gap:8px;padding:13px 18px;border-bottom:1px solid rgba(255,255,255,.08);color:#8ea6cc;font-size:12px;font-weight:700}
+.am-top i{width:11px;height:11px;border-radius:50%;display:block}
+.am-body{display:grid;grid-template-columns:190px 1fr;min-height:300px}
+.am-side{border-right:1px solid rgba(255,255,255,.08);padding:20px 16px;display:flex;flex-direction:column;gap:6px}
+.am-side .it{display:flex;gap:10px;align-items:center;padding:9px 11px;border-radius:11px;font-size:13.5px;color:#aebfe0;font-weight:600}
+.am-side .it.on{background:rgba(249,115,22,.14);color:#fff}
+.am-side .it .n{width:20px;height:20px;border-radius:50%;border:1.5px solid rgba(255,255,255,.35);font-size:10.5px;display:flex;align-items:center;justify-content:center;flex:none;font-weight:800}
+.am-side .it.on .n{background:#f97316;border-color:#f97316;color:#1c0a02}
+.am-side .prog{margin-top:auto;padding-top:16px;border-top:1px solid rgba(255,255,255,.08);font-size:11.5px;color:#8ea6cc}
+.am-side .prog b{color:#fff;font-size:12.5px}
+.pbar{height:6px;border-radius:99px;background:rgba(255,255,255,.12);margin-top:8px;overflow:hidden}
+.pbar i{display:block;height:100%;width:38%;background:linear-gradient(90deg,#f97316,#ffb547);border-radius:99px}
+.am-main{padding:20px}
+.am-styles{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.am-style{background:#171310;border:1.5px solid rgba(255,255,255,.1);border-radius:16px;padding:9px;cursor:pointer;transition:.15s;text-align:left;color:#f6f2ee;font-family:inherit;width:100%}
+.am-style:hover{border-color:rgba(255,255,255,.4)}
+.am-style.on{border-color:#f97316;box-shadow:0 0 0 3px rgba(249,115,22,.25)}
+.am-style img{width:100%;height:118px;object-fit:cover;border-radius:10px;display:block}
+.am-pair{display:flex;gap:6px}
+.am-pair img{width:50%;height:auto;aspect-ratio:9/16;object-fit:cover;border-radius:10px}
+.am-style b{display:block;font-size:13.5px;margin-top:9px}
+.am-style small{color:#9aa8c2;font-size:11.5px;line-height:1.35;display:block}
+.am-chat{display:flex;gap:12px;align-items:center;margin-top:18px;background:#1a1512;border:1px solid rgba(255,255,255,.09);border-radius:16px;padding:13px 16px}
+.am-ava{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#e8913a,#f97316);display:flex;align-items:center;justify-content:center;flex:none}
+.am-chat p{font-size:13.5px;color:#d8e2f5;flex:1}
+.am-chat p b{color:#ffa45c}
+.am-go{background:linear-gradient(135deg,#c2410c,#f97316 55%,#ffa45c);color:#1c0a02;border:none;border-radius:999px;padding:10px 20px;font-weight:900;font-size:13.5px;cursor:pointer;flex:none;font-family:inherit}
+/* Démo */
+.demogrid{display:grid;grid-template-columns:530px 1fr;gap:44px;align-items:center;max-width:1040px;margin:0 auto}
+.phone{background:#0b0b0c;border:1px solid #2a2a2e;border-radius:42px;padding:11px;box-shadow:0 34px 80px rgba(4,12,44,.55);transform:rotate(-2deg)}
+.phone video{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:32px;display:block;background:#000}
+.featlist{list-style:none;display:grid;gap:14px;margin-bottom:24px}
+.featlist li{display:flex;gap:13px;align-items:flex-start;background:linear-gradient(160deg,rgba(255,255,255,.15),rgba(255,255,255,.06));border:1px solid rgba(255,255,255,.26);border-radius:16px;padding:15px 18px;font-size:15px;color:#e6efff}
+.featlist .ck{width:24px;height:24px;border-radius:50%;background:#3ecf74;color:#052e16;font-weight:900;font-size:13px;display:flex;align-items:center;justify-content:center;flex:none;margin-top:1px}
+.featlist b{color:#fff}
+.weekcard{padding:20px 22px}
+.weekcard h3{font-size:16px;margin-bottom:4px}
+.weekcard .ws{color:#bcd2f7;font-size:13px;margin-bottom:16px}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+.week div{text-align:center;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.22);border-radius:12px;padding:9px 4px;font-size:11px;font-weight:800;color:#dbe9ff}
+.week div b{display:block;color:#3ecf74;font-size:14px}
+.caption{text-align:center;color:#a9c4f2;font-size:12.5px;margin-top:16px}
+/* Mascotte hero */
+.mascotwrap{position:absolute;left:-84px;bottom:-34px;width:198px;z-index:6;animation:mfloat 5.5s ease-in-out infinite}
+.mascotwrap img{width:100%;display:block;border-radius:26px;border:2px solid rgba(255,255,255,.65);box-shadow:0 26px 60px rgba(4,12,44,.55)}
+@keyframes mfloat{0%,100%{transform:rotate(-3deg) translateY(0)}50%{transform:rotate(-1deg) translateY(-10px)}}
+@media(max-width:1180px){.mascotwrap{display:none}}
+/* Trio téléphones inclinés (démo) */
+.trio{display:flex;justify-content:center;align-items:flex-start}
+.tphone{position:relative;width:196px;flex:none;background:#0b0b0c;border:1px solid #2a2a2e;border-radius:34px;padding:8px;box-shadow:0 26px 60px rgba(4,12,44,.5);margin:0 -16px}
+.tphone.l{transform:rotate(-8deg) translateY(28px);z-index:4}
+.tphone.c{transform:rotate(0deg);z-index:2;width:218px}
+.tphone.r{transform:rotate(8deg) translateY(28px);z-index:4}
+.tphone .scr{position:relative;border-radius:27px;overflow:hidden}
+.tphone img,.tphone video{width:100%;aspect-ratio:9/16;object-fit:cover;display:block;background:#000}
+.tcap{position:absolute;left:0;right:0;bottom:0;padding:28px 11px 13px;background:linear-gradient(0deg,rgba(2,5,12,.9) 30%,transparent);font-weight:900;font-size:14.5px;line-height:1.28;text-transform:uppercase;text-align:center;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.65)}
+.tbadge{position:absolute;top:10px;left:10px;background:rgba(4,8,18,.85);color:#fff;font-size:9.5px;font-weight:900;letter-spacing:.08em;border-radius:999px;padding:4px 9px;text-transform:uppercase}
+/* Carrousel Preuve */
+.carwrap{max-width:760px;margin:0 auto}
+.carstage{position:relative;height:424px;touch-action:pan-y}
+.carcard{position:absolute;left:50%;top:6px;width:min(680px,100%);height:398px;background:#0d0b0a;border:1px solid rgba(255,255,255,.16);border-radius:22px;overflow:hidden;box-shadow:0 30px 70px rgba(3,8,30,.5);transition:.45s cubic-bezier(.2,.7,.2,1);opacity:0}
+.carhead{display:flex;justify-content:space-between;align-items:center;padding:19px 23px 0;font-weight:800;font-size:19px;color:#fff;font-family:"Baloo 2","Nunito",sans-serif}
+.carhead .mode{font-size:12px;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:5px 13px;color:#c9ddff;font-weight:700;font-family:"Nunito",sans-serif}
+.cartabs{display:flex;gap:8px;padding:15px 23px 0;flex-wrap:wrap}
+.cartabs span{background:#1d1915;border:1px solid rgba(255,255,255,.12);color:#b9c4de;border-radius:9px;padding:6px 12px;font-size:12px;font-weight:700}
+.cartabs span.on{background:#f6f2ee;color:#141210}
+.carbody{padding:20px 23px}
+.carstat{border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:18px 20px;background:#141110}
+.carstat .lab{color:#c9d4ea;font-size:13.5px;font-weight:700}
+.carstat .bignum{font-size:40px;font-weight:900;color:#fff;margin-top:4px;font-family:"Baloo 2","Nunito",sans-serif}
+.carstat .bignum i{color:#3ecf74;font-style:normal;font-size:18px}
+.carstat .sub{color:#8ea6cc;font-size:12.5px;margin-top:2px}
+.carbars{display:flex;align-items:flex-end;gap:10px;height:78px;margin-top:20px;padding:0 6px}
+.carbars i{flex:1;background:#2b2119;border-radius:7px 7px 0 0;display:block}
+.carimgwrap{position:relative;height:100%}
+.dash-meta{display:flex;justify-content:space-between;align-items:center;padding:15px 23px 0;color:#8ea6cc;font-size:13px;font-weight:700}
+.dash-meta .pers{display:flex;gap:7px}
+.dash-meta .pers span{background:#1d1915;border:1px solid rgba(255,255,255,.12);color:#b9c4de;border-radius:8px;padding:5px 11px;font-size:12px;font-weight:700}
+.dash-meta .pers span.on{background:#f6f2ee;color:#141210;border-color:#f6f2ee}
+.dash-stat{margin:13px 23px 0;border:1px solid rgba(255,255,255,.14);border-radius:16px;background:#141110;padding:15px 20px}
+.dash-stat .lab{color:#c9d4ea;font-size:13.5px;font-weight:700}
+.dash-stat .num2{font-size:36px;font-weight:900;color:#fff;margin-top:3px;font-family:"Baloo 2","Nunito",sans-serif;line-height:1.1}
+.dash-stat .num2 i{color:#3ecf74;font-style:normal;font-size:17px}
+.dash-stat .sub2{color:#8ea6cc;font-size:12.5px;margin-top:2px}
+.dash-chart{padding:15px 23px 0}
+.srcrow{display:flex;align-items:center;gap:12px;padding:6px 23px;font-size:13px;color:#c9d4ea;font-weight:700}
+.srcrow .nm{width:118px;flex:none}
+.srcrow .tr{flex:1;height:9px;background:#221c16;border-radius:99px;overflow:hidden}
+.srcrow .tr i{display:block;height:100%;background:linear-gradient(90deg,#f97316,#ffb547);border-radius:99px}
+.srcrow b{color:#fff;width:42px;text-align:right}
+.heat{display:grid;grid-template-columns:repeat(14,1fr);gap:7px;padding:17px 23px 0}
+.heat i{height:26px;border-radius:6px;display:block}
+.sbgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:16px 23px 0}
+.sbgrid img{width:100%;height:132px;object-fit:cover;border-radius:12px;display:block}
+.filerow{display:flex;justify-content:space-between;align-items:center;padding:12px 23px;border-bottom:1px solid rgba(255,255,255,.06);font-size:14px;color:#dbe9ff}
+.filerow b{color:#fff;font-family:ui-monospace,Menlo,monospace;font-size:13.5px;font-weight:700}
+.filerow .sz{color:#8ea6cc;font-size:12.5px}
+.filerow .ck2{color:#3ecf74;font-weight:900;margin-left:10px}
+body.pixel .sbgrid img{border:2px solid #050d26}
+.carimgtitle{position:absolute;top:14px;left:14px;background:rgba(8,10,14,.88);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:7px 15px;font-size:13px;font-weight:800}
+.carweek{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;padding:16px 23px 0}
+.carweek div{text-align:center;background:#171310;border:1px solid rgba(255,255,255,.12);border-radius:13px;padding:13px 4px;font-weight:800;color:#dbe9ff;font-size:13px}
+.carweek b{display:block;color:#3ecf74;font-size:17px}
+.carstyles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:18px 23px}
+.carstyles figure{margin:0;text-align:center}
+.carstyles .pair{display:flex;gap:5px}
+.carstyles img{width:50%;height:auto;aspect-ratio:9/16;object-fit:cover;border-radius:12px;display:block}
+.carstyles figcaption{font-size:13px;font-weight:800;color:#fff;margin-top:9px}
+.carnav{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:20px;color:#dbe9ff;font-size:14px;font-weight:700}
+.carrow{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);color:#fff;font-size:19px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.15s;font-family:inherit}
+.carrow:hover{background:rgba(255,255,255,.3)}
+body.pixel .carcard{border:3px solid #050d26;border-radius:18px;box-shadow:0 7px 0 #050d26}
+body.pixel .carrow{background:#0a1d4d;border:2.5px solid #050d26;border-radius:13px;box-shadow:0 4px 0 #050d26}
+body.pixel .carcard .carhead{color:#fff}
+/* Décos prix */
+.pricewrap{position:relative;max-width:640px;margin:0 auto}
+.fdec{position:absolute;z-index:5}
+.pdec{display:none}
+body.pixel .fdec{display:none}
+body.pixel .pdec{display:block}
+.d-star{left:-46px;top:-28px}
+.d-ball{right:-24px;top:96px;width:27px;height:27px;border-radius:50%;background:radial-gradient(circle at 35% 32%,#ffb547,#f97316 72%)}
+.d-ring{right:-14px;bottom:-16px;width:36px;height:36px;border-radius:50%;border:7px solid rgba(207,226,255,.55)}
+.d-cube{left:-42px;bottom:76px;width:37px;height:37px;border-radius:10px;background:linear-gradient(135deg,#cfe4ff,#7fb0f2);box-shadow:inset 0 2px 0 rgba(255,255,255,.85),0 12px 24px rgba(4,12,44,.4);transform:rotate(-8deg)}
+.d-cloud{right:-54px;bottom:-36px;width:160px;filter:drop-shadow(0 16px 22px rgba(4,12,44,.35))}
+.p-chest{position:absolute;left:8%;top:-38px;width:78px;height:60px;background:linear-gradient(180deg,#c98d4b 0 40%,#9a652e 40% 100%);border:3px solid #050d26;border-radius:9px;z-index:6}
+.p-chest:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 43%,#e8b64c 43% 57%,transparent 57%)}
+.p-chest:after{content:"";position:absolute;left:50%;top:31px;width:15px;height:17px;transform:translateX(-50%);background:#e8b64c;border:2.5px solid #050d26;border-radius:4px}
+.p-grass{position:absolute;right:-60px;top:118px;width:94px;height:66px;background:linear-gradient(180deg,#58b84c 0 34%,#8a5a33 34% 100%);border:3px solid #050d26;border-radius:8px;z-index:6}
+.p-grass:before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(0,0,0,.25) 2px,transparent 3.2px);background-size:14px 12px;border-radius:8px}
+.p-cloudplat{position:absolute;right:-46px;bottom:-28px;width:112px;height:34px;background:#fff;border:3px solid #050d26;border-radius:10px;z-index:6}
+.p-cloudplat:before{content:"";position:absolute;left:15px;top:-17px;width:52px;height:20px;background:#fff;border:3px solid #050d26;border-bottom:none;border-radius:9px 9px 0 0}
+.oldprice{display:none}
+body.pixel .oldprice{display:inline;font-size:52px;font-weight:900;color:#8fa3cc;text-decoration:line-through;text-decoration-color:#ff3b30;text-decoration-thickness:7px;margin-left:6px;font-family:"Baloo 2","Nunito",sans-serif}
+body.pixel .pc-price .big{text-shadow:0 4px 0 #f97316}
+body.pixel .final h2 .grad-o{text-shadow:0 4px 0 #b34a12}
+.pixcloud{display:none;position:absolute;background:#fff;border:3px solid #0a1d4d;border-radius:10px;height:26px;z-index:1}
+body.pixel .pixcloud{display:block}
+.pixcloud:before{content:"";position:absolute;left:16px;top:-17px;width:44px;height:19px;background:#fff;border:3px solid #0a1d4d;border-bottom:none;border-radius:9px 9px 0 0}
+.pc1{left:1.5%;top:196px;width:96px}
+.pc2{right:2%;top:330px;width:78px}
+/* Prix */
+.pricecard{max-width:640px;margin:0 auto;background:linear-gradient(165deg,#123a8f,#0a1d4d 70%);border:1px solid rgba(255,170,90,.5);border-radius:30px;padding:38px 40px;box-shadow:0 34px 90px rgba(3,8,30,.6),0 0 0 6px rgba(249,115,22,.07)}
+.pc-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.pc-top b{font-size:16px}
+.life{border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.1);border-radius:999px;padding:5px 14px;font-size:11px;font-weight:900;letter-spacing:.14em}
+.pc-price{display:flex;align-items:baseline;gap:12px}
+.pc-price .big{font-size:74px;font-weight:900;letter-spacing:-.03em;line-height:1.05}
+.pc-price .once{color:#b9c9e8;font-size:15px}
+.pc-note{color:#ffa45c;font-weight:700;font-size:14.5px;margin:6px 0 22px}
+.inclist{list-style:none;display:grid;gap:11px;margin-bottom:22px;font-size:15px;color:#e2edff}
+.inclist li{display:flex;gap:11px;align-items:flex-start}
+.inclist .ck{color:#3ecf74;font-weight:900;flex:none}
+.inclist b{color:#fff}
+.gift{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:18px;padding:17px 20px;margin-bottom:24px}
+.gift-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.gift-top .gt{display:flex;gap:10px;align-items:center;font-weight:900;font-size:16px}
+.giftic{width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,#c2410c,#f97316);display:flex;align-items:center;justify-content:center}
+.giftprice{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:5px 14px;font-size:13px;font-weight:800}
+.giftprice s{color:#ffa45c;margin-right:7px}
+.gift ul{list-style:none;font-size:14px;color:#dbe9ff;display:grid;gap:5px}
+.btn-buy{width:100%;padding:19px;font-size:18px;border-radius:999px}
+.pc-micro{text-align:center;color:#a9c4f2;font-size:13px;margin-top:14px}
+.honest{max-width:640px;margin:18px auto 0;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.22);border-radius:18px;padding:17px 21px;font-size:13.5px;color:#c9ddff;text-align:center}
+.honest b{color:#fff}
+/* FAQ */
+.faq{max-width:760px;margin:8px auto 0;display:grid;gap:12px}
+details{position:relative;background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.06));border:1px solid rgba(255,255,255,.26);border-radius:18px;padding:18px 22px;backdrop-filter:blur(8px)}
+summary{list-style:none;cursor:pointer;font-size:16.5px;color:#fff;padding-right:38px;font-weight:800}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:16px;top:15px;width:27px;height:27px;border-radius:50%;background:rgba(249,115,22,.22);color:#ffa45c;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:900;transition:.2s;line-height:1}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:#cfe0fb;margin-top:9px;font-size:15px}
+details p b{color:#ffa45c}
+/* Final / footer */
+.final{text-align:center;padding:30px 0 70px}
+footer{border-top:1px solid rgba(255,255,255,.18);padding:28px 0 110px;text-align:center;color:#a9c4f2;font-size:13px}
+footer .flinks{display:flex;gap:22px;justify-content:center;margin:12px 0;flex-wrap:wrap}
+footer .flinks a:hover{color:#fff;text-decoration:underline}
+/* Sticky bas */
+.sticky{position:fixed;left:50%;transform:translate(-50%,140px);bottom:16px;z-index:55;transition:transform .35s;display:flex;align-items:center;gap:16px;background:rgba(10,29,77,.92);border:1px solid rgba(255,255,255,.3);backdrop-filter:blur(12px);border-radius:999px;padding:8px 8px 8px 22px;font-weight:800;font-size:14.5px;box-shadow:0 22px 54px rgba(3,8,30,.55);color:#fff;max-width:94vw}
+.sticky.show{transform:translate(-50%,0)}
+.sticky .btn{padding:11px 22px;font-size:14px;white-space:nowrap}
+.rv{opacity:0;transform:translateY(24px);transition:.7s cubic-bezier(.2,.7,.2,1)}
+.rv.on{opacity:1;transform:none}
+/* ===== Pixel (EN) ===== */
+body.pixel{background-image:radial-gradient(rgba(255,255,255,.10) 1px,transparent 1.4px),linear-gradient(180deg,#63b8ff 0%,#3a8bf0 26%,#6a63d8 55%,#a45fc4 82%,#c05fa8 118%)}
+body.pixel .navbar-in{background:#f2f7ff;border:2.5px solid #0a1d4d;border-radius:16px;box-shadow:0 5px 0 #0a1d4d;backdrop-filter:none}
+body.pixel .logo{color:#0a1d4d}
+body.pixel .logo .dot{color:#f97316}
+body.pixel .links{color:#0a1d4d;font-weight:800}
+body.pixel .links a:hover{color:#c2410c;text-decoration:none}
+body.pixel .langbtn{background:#fff;border:2px solid #0a1d4d;color:#0a1d4d;border-radius:11px;box-shadow:0 3px 0 #0a1d4d}
+body.pixel .btn{border-radius:15px;border:2.5px solid #0a1d4d}
+body.pixel .btn-orange{box-shadow:0 6px 0 #7a2a04}
+body.pixel .btn-orange:hover{transform:translateY(3px);box-shadow:0 3px 0 #7a2a04}
+body.pixel .btn-glass{background:#0a1d4d;border-color:#0a1d4d;box-shadow:0 6px 0 #050d26;color:#fff}
+body.pixel .btn-glass:hover{transform:translateY(3px);box-shadow:0 3px 0 #050d26;background:#0a1d4d}
+body.pixel .creator{background:#0a1d4d;border:2.5px solid #0a1d4d;border-radius:14px;box-shadow:0 5px 0 #050d26}
+body.pixel h1{font-family:"Baloo 2","Nunito",system-ui,sans-serif;text-shadow:none}
+body.pixel h1 .l1{color:#fff;text-shadow:0 5px 0 #123a8f}
+body.pixel h1 .l2{color:#ffa02e;text-shadow:0 5px 0 #b34a12}
+body.pixel .grad-o{background:none;color:#ffa02e}
+body.pixel .watchpill{background:#0a1d4d;border:2.5px solid #0a1d4d;border-radius:15px;box-shadow:0 6px 0 #050d26}
+body.pixel .vidframe{border:3px solid #0a1d4d;border-radius:20px;box-shadow:0 8px 0 #050d26}
+body.pixel .matcard{border:2.5px solid #0a1d4d;border-radius:14px;box-shadow:0 6px 0 #050d26}
+body.pixel .matcard img{image-rendering:pixelated}
+body.pixel .glass{background:rgba(247,251,255,.96);border:2.5px solid #0a1d4d;border-radius:18px;box-shadow:0 6px 0 #050d26;color:#0a1d4d;backdrop-filter:none}
+body.pixel .bizcard h3,body.pixel .stepc h3{color:#0a1d4d}
+body.pixel .bizcard p,body.pixel .stepc p{color:#33507e}
+body.pixel .chips span{background:#eef4ff;border-color:#0a1d4d;color:#0a1d4d}
+body.pixel .ring:before{background:#f2f7ff}
+body.pixel .ring b{color:#0a1d4d}
+body.pixel .ring small{color:#33507e}
+body.pixel .ringzone .rz-t{color:#33507e}
+body.pixel .ringzone .rz-t b{color:#0a1d4d}
+body.pixel .minibars span{color:#33507e}
+body.pixel .minibars i{background:#fff;border-color:#0a1d4d}
+body.pixel .lead2{color:#eaf4ff}
+body.pixel .appmock{border:3px solid #0a1d4d;border-radius:18px;box-shadow:0 8px 0 #050d26}
+body.pixel .featlist li{background:rgba(247,251,255,.96);border:2.5px solid #0a1d4d;border-radius:16px;box-shadow:0 5px 0 #050d26;color:#33507e}
+body.pixel .featlist b{color:#0a1d4d}
+body.pixel .weekcard h3{color:#0a1d4d}
+body.pixel .weekcard .ws{color:#33507e}
+body.pixel .week div{background:#eef4ff;border-color:#0a1d4d;color:#0a1d4d}
+body.pixel .caption{color:#eaf4ff}
+body.pixel .phone{border:3px solid #0a1d4d;border-radius:26px;box-shadow:0 8px 0 #050d26}
+body.pixel .phone video{border-radius:16px}
+body.pixel .pricecard{border:3px solid #050d26;border-radius:22px;box-shadow:0 8px 0 #050d26}
+body.pixel .btn-buy{box-shadow:0 7px 0 #7a2a04}
+body.pixel .btn-buy:hover{transform:translateY(3px);box-shadow:0 4px 0 #7a2a04}
+body.pixel .honest{background:rgba(247,251,255,.96);border:2.5px solid #0a1d4d;color:#33507e;box-shadow:0 5px 0 #050d26}
+body.pixel .honest b{color:#0a1d4d}
+body.pixel details{background:rgba(247,251,255,.96);border:2.5px solid #0a1d4d;border-radius:16px;box-shadow:0 5px 0 #050d26}
+body.pixel summary{color:#0a1d4d}
+body.pixel summary::after{background:#f97316;border:2px solid #0a1d4d;color:#0a1d4d;border-radius:9px}
+body.pixel details p{color:#33507e}
+body.pixel details p b{color:#c2410c}
+body.pixel .sticky{background:#0a1d4d;border:2.5px solid #050d26;border-radius:16px;box-shadow:0 6px 0 #050d26}
+body.pixel .mascotwrap img{border:2.5px solid #0a1d4d;border-radius:18px;box-shadow:0 7px 0 #050d26;image-rendering:pixelated}
+body.pixel .tphone{background:#0b0b0c;border:3px solid #050d26;border-radius:22px;box-shadow:0 7px 0 #050d26}
+body.pixel .tphone .scr{border-radius:15px}
+body.pixel .tcap{font-family:"Baloo 2","Nunito",system-ui,sans-serif;text-shadow:0 3px 0 #b34a12}
+body.pixel .kicker{background:#0a1d4d;border:2.5px solid #050d26;color:#fff;border-radius:11px;box-shadow:0 4px 0 #050d26}
+body.pixel .trustpills span{border:2px solid #0a1d4d;background:rgba(255,255,255,.85);color:#0a1d4d;box-shadow:0 4px 0 #050d26}
+body.pixel h2{font-family:"Baloo 2","Nunito",system-ui,sans-serif}
+body.pixel .playc{animation:none;border-radius:10px}
+body.pixel .floatico{border:2.5px solid #0a1d4d;border-radius:13px;box-shadow:0 5px 0 #050d26}
+body.pixel .f-star{border:none;box-shadow:none}
+body.pixel .f-ball{border:none;border-radius:50%;box-shadow:0 4px 0 #050d26}
+.pixblock{position:absolute;width:64px;height:64px;background:#f97316;border:3px solid #0a1d4d;border-radius:8px;display:none;align-items:center;justify-content:center;gap:9px;z-index:5}
+.pixblock i{width:7px;height:18px;background:#0a1d4d;display:block}
+body.pixel .pixblock{display:flex}
+body.pixel .pixblock:before,body.pixel .pixblock:after{content:"";position:absolute;left:16px;right:16px;height:10px;background:#0a1d4d;top:-13px;border:3px solid #0a1d4d;border-bottom:none;border-radius:6px 6px 0 0}
+@media(max-width:920px){
+ .links{display:none}
+ .navbar-in{padding:7px 7px 7px 16px}
+ .logo{font-size:19px}
+ .langbtn{padding:7px 11px}
+ .navcta{padding:9px 15px;font-size:13px;white-space:nowrap}
+ .bizgrid,.steps{grid-template-columns:1fr}
+ .demogrid{grid-template-columns:1fr;gap:34px}
+ .phone{max-width:300px;margin:0 auto}
+ .tphone{width:118px;margin:0 -10px;border-radius:22px}
+ .tphone.c{width:134px}
+ .tphone .scr{border-radius:16px}
+ .tcap{font-size:10.5px;padding:20px 7px 9px}
+ .tbadge{font-size:8px;top:7px;left:7px}
+ .am-body{grid-template-columns:1fr}
+ .am-side{border-right:none;border-bottom:1px solid rgba(255,255,255,.08);flex-direction:row;flex-wrap:wrap}
+ .am-side .prog{display:none}
+ .am-styles{grid-template-columns:1fr 1fr 1fr;gap:8px}
+ .am-style img{height:84px}
+ .am-pair img{height:auto}
+ .am-chat{flex-wrap:wrap}
+ .matcard{width:112px;left:-6px;bottom:-24px}
+ .matcard img{height:104px}
+ .f-tiktok{left:-4px;width:44px;height:44px}
+ .f-yt{right:-4px;width:44px;height:44px}
+ .hero{padding-top:172px}
+ .navwrap{top:84px}
+ section.block{padding:64px 0}
+ .pricecard{padding:28px 22px}
+ .sticky{left:12px;right:12px;transform:translateY(140px);justify-content:space-between}
+ .sticky.show{transform:translateY(0)}
+ body{padding-bottom:0}
+ footer{padding-bottom:120px}
+ .fdec,.pdec{display:none!important}
+ .pixcloud{display:none!important}
+ .carstage{height:352px}
+ .carcard{height:330px}
+ .carstyles img{height:auto}
+}
+</style>
+</head>
+<body class="">
+<div class="topbar"><svg class="flame" width="15" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="#f97316" d="M12 2c1.2 4.2-4.2 6.2-4.2 10.2a4.2 4.2 0 0 0 8.4 0c0-1.9-1-3-1.4-3.4-.1 1-.7 1.8-1.6 2.1C13.7 8.2 13 4.8 12 2zM12 22a6.5 6.5 0 0 1-6.5-6.5c0-4.6 3.4-6.7 4.9-9.4.5-.9 1-2 1.4-3.1l.2 2.2c2.4 1.7 5.5 4.9 5.5 9.3A6.5 6.5 0 0 1 12 22z"/></svg>Prix de lancement jusqu'au 31 décembre<span class="cd"><span id="cdJ">0<small> j</small></span><span id="cdH">00<small> h</small></span><span id="cdM">00<small> min</small></span><span id="cdS">00<small> s</small></span></span></div>
+<div class="navwrap"><div class="navbar"><div class="navbar-in">
+ <a class="logo" href="#top">toonmatic<span class="dot">.</span></a>
+ <div class="links"><a href="#business">Le business</a><a href="#preuve">La preuve</a><a href="#faq">Tes questions</a><a href="#demo">Guide gratuit</a></div>
+ <div class="navright"><a class="langbtn" href="en.html">EN</a><a class="btn btn-orange navcta" href="#offre" data-checkout>Obtenir</a></div>
+</div></div></div>
+
+<header class="hero" id="top"><span class="pixcloud pc1"></span><span class="pixcloud pc2"></span><div class="wrap">
+ <div class="func">Fonctionne avec</div>
+ <div class="socials"><span class="soc" style="background:#f6f2ee"><svg viewBox="0 0 24 24"><g fill="#f97316"><rect x="10.2" y="4" width="3.6" height="16" rx="1.8" fill="#f97316" transform="rotate(0 12 12)"/><rect x="10.2" y="4" width="3.6" height="16" rx="1.8" fill="#f97316" transform="rotate(60 12 12)"/><rect x="10.2" y="4" width="3.6" height="16" rx="1.8" fill="#f97316" transform="rotate(120 12 12)"/></g></svg></span><span class="soc" style="background:#0b0b0c"><svg viewBox="0 0 24 24"><path fill="#fff" d="M16.6 3c.4 2 1.9 3.7 4 4v3.1c-1.5 0-2.9-.5-4-1.3v6c0 3.4-2.5 5.7-5.7 5.7A5.6 5.6 0 0 1 5.3 15c0-3.1 2.6-5.6 5.9-5.4v3.1c-1.4-.3-2.7.7-2.7 2.1 0 1.2 1 2.2 2.2 2.2 1.4 0 2.4-1 2.4-2.6V3h3.5z"/></svg></span><span class="soc" style="background:linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="3.8"/><circle cx="17.2" cy="6.8" r="1.25" fill="#fff" stroke="none"/></svg></span><span class="soc" style="background:#ff0033"><svg viewBox="0 0 24 24"><path fill="#fff" d="M8.5 5.8v12.4c0 .6.7 1 1.2.7l10-6.2c.5-.3.5-1 0-1.3l-10-6.3c-.5-.3-1.2.1-1.2.7z"/></svg></span></div>
+ <div><span class="creator"><img src="assets/premium/avatar-fr.jpg" alt="Mat">MAT · @TOONMATIC · CRÉATEUR DE TOONMATIC</span></div>
+ <h1><span class="l1">Des vidéos animées qui se font et</span><br><span class="l2 grad-o">se publient toutes seules.</span></h1>
+ <p class="hero-sub"><b>Une appli sur ton ordi, Mac ou Windows.</b> Tu choisis ton style : elle trouve le sujet, écrit, dessine, monte et publie sur tes comptes, même ton ordi éteint.</p>
+ <a class="watchpill" href="#demo"><span class="playc">▶</span>Regarde : la démo, en vrai</a>
+ <div class="vidzone rv">
+  <span class="f-star floatico"><svg viewBox="0 0 24 24" width="44" height="44"><path fill="#ffb547" d="M12 1.8l3.1 6.9 7.5.7-5.6 5 1.7 7.3L12 18.1l-6.7 3.6L7 14.4l-5.6-5 7.5-.7z"/></svg></span>
+  <span class="f-ball floatico"></span>
+  <div class="vidframe"><video src="assets/demo_talk_fr.mp4" autoplay muted loop playsinline preload="auto"></video></div>
+  <div class="mascotwrap"><img src="assets/premium/mascot-fr.jpg" alt="Mat — ToonMatic"></div>
+  <span class="f-tiktok floatico"><svg viewBox="0 0 24 24" width="26" height="26"><path fill="#fff" d="M16.6 3c.4 2 1.9 3.7 4 4v3.1c-1.5 0-2.9-.5-4-1.3v6c0 3.4-2.5 5.7-5.7 5.7A5.6 5.6 0 0 1 5.3 15c0-3.1 2.6-5.6 5.9-5.4v3.1c-1.4-.3-2.7.7-2.7 2.1 0 1.2 1 2.2 2.2 2.2 1.4 0 2.4-1 2.4-2.6V3h3.5z"/></svg></span>
+  <span class="f-yt floatico"><svg viewBox="0 0 24 24" width="26" height="26"><path fill="#fff" d="M8.5 5.8v12.4c0 .6.7 1 1.2.7l10-6.2c.5-.3.5-1 0-1.3l-10-6.3c-.5-.3-1.2.1-1.2.7z"/></svg></span>
+  <span class="pixblock" style="right:-30px;bottom:30px"><i></i><i></i></span>
+ </div>
+ <div class="hero-ctas rv">
+  <a class="btn btn-orange" href="#demo">Voir la démo</a>
+  <a class="btn btn-glass" href="#offre" data-checkout>Je veux l'appli — 29 €</a>
+ </div>
+ <div class="trustpills rv"><span>10 min d'installation</span><span>Sans montrer ton visage</span><span>TikTok · Instagram · YouTube Shorts</span></div>
+</div></header>
+
+<main>
+<section class="block" id="business"><div class="wrap">
+ <h2 class="rv">Pas un outil de plus.<br><span class="grad-o">Un business qui tourne tout seul.</span></h2>
+ <div class="bizgrid">
+  <div class="glass bizcard rv"><span class="bizlabel">01 · Clé en main</span><h3>Un studio rodé et automatisé de A à Z.</h3><p>Tu n'achètes pas juste un outil. Le sujet, le script, le dessin, la voix, le montage et la publication : tout est déjà réglé et tourne tout seul. Toi, tu possèdes les comptes.</p><div class="chips"><span><i>✓</i>Sujet</span><span><i>✓</i>Script</span><span><i>✓</i>Dessin</span><span><i>✓</i>Voix</span><span><i>✓</i>Montage</span><span><i>✓</i>Publication</span></div></div>
+  <div class="glass bizcard rv"><span class="bizlabel">02 · Zéro sacrifice</span><h3>Ton seul travail : 10 minutes d'installation.</h3><p>Pas des mois de formation, pas de compétence à apprendre. Tu l'installes une fois, ensuite ça tourne pendant que tu vas en cours, au travail ou que tu dors.</p><div class="ringzone"><div class="ring"><b>10</b><small>min, une fois</small></div><div class="rz-t">puis <b>0 h</b> par jour</div></div></div>
+  <div class="glass bizcard rv"><span class="bizlabel">03 · Tes comptes, ton business</span><h3>Tu possèdes les comptes, les vidéos, tout.</h3><p>Les vidéos sont postées sur TES comptes TikTok, Instagram et YouTube Shorts. Ton audience grandit sur ta niche, à ton nom — pas sur les nôtres.</p><div class="minibars"><div class=""><i style="height:34px;width:44px"></i><span>Vues</span></div><div class=""><i style="height:58px;width:44px"></i><span>Abonnés</span></div><div class="hot"><i style="height:86px;width:44px"></i><span>Communauté</span></div></div></div>
+ </div>
+</div></section>
+
+<section class="block" id="how" style="padding-top:10px"><div class="wrap">
+ <div class="kwrap"><span class="kicker rv">Comment ça marche</span></div>
+ <h2 class="rv">Trois étapes. Ensuite, <span class="grad-o">elle tourne sans toi.</span></h2>
+ <div class="steps">
+  <div class="glass stepc rv"><div class="num">1</div><h3>Tu installes</h3><p>10 minutes, une seule fois. Claude installe tout avec toi, écran par écran. Tu n'écris pas une ligne de code.</p></div>
+  <div class="glass stepc rv"><div class="num">2</div><h3>Tu choisis ton style</h3><p>Histoires Roblox, dessin animé ou cartoon 2D. Ce que tu vois, c'est exactement ce que tes vidéos auront.</p></div>
+  <div class="glass stepc rv"><div class="num">3</div><h3>Elle publie toute seule</h3><p>Chaque jour, elle trouve le sujet, fabrique la vidéo et la poste sur TikTok, Instagram et YouTube Shorts.</p></div>
+ </div>
+ <div class="appmock rv">
+  <div class="am-top"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><span style="margin-left:8px">toonmatic — studio</span></div>
+  <div class="am-body">
+   <div class="am-side"><div class="it on"><span class="n">1</span>Ton installation</div><div class="it"><span class="n">2</span>Ta voix</div><div class="it"><span class="n">3</span>Ta 1re vidéo</div><div class="it"><span class="n">4</span>Posts automatiques</div><div class="prog">Ton studio<br><b>0 sur 5 prêt</b><div class="pbar"><i></i></div></div></div>
+   <div class="am-main">
+    <div class="am-styles"><button type="button" class="am-style on" data-chat="Parfait, <b>Histoires Roblox</b> ! On installe ton studio ensemble, ça prend 10 minutes. Étape suivante : ta voix."><span class="am-pair"><img src="assets/premium/thumb-roblox1_fr.jpg" alt="Histoires Roblox"><img src="assets/premium/thumb-roblox2_fr.jpg" alt="Histoires Roblox"></span><b>Histoires Roblox</b><small>Personnages en blocs, en vraie 3D</small></button><button type="button" class="am-style" data-chat="Parfait, <b>Dessin animé</b> ! On installe ton studio ensemble, ça prend 10 minutes. Étape suivante : ta voix."><span class="am-pair"><img src="assets/premium/thumb-anime1_fr.jpg" alt="Dessin animé"><img src="assets/premium/thumb-anime2_fr.jpg" alt="Dessin animé"></span><b>Dessin animé</b><small>Cinématique, lumière et ombres</small></button><button type="button" class="am-style" data-chat="Parfait, <b>Cartoon 2D</b> ! On installe ton studio ensemble, ça prend 10 minutes. Étape suivante : ta voix."><span class="am-pair"><img src="assets/premium/thumb-cartoon1_fr.jpg" alt="Cartoon 2D"><img src="assets/premium/thumb-cartoon2_fr.jpg" alt="Cartoon 2D"></span><b>Cartoon 2D</b><small>Personnages à grosse tête, contours épais</small></button></div>
+    <div class="am-chat"><span class="am-ava"><svg viewBox="0 0 24 24" width="20" height="20"><g fill="#fff"><rect x="10.2" y="4" width="3.6" height="16" rx="1.8" transform="rotate(0 12 12)"/><rect x="10.2" y="4" width="3.6" height="16" rx="1.8" transform="rotate(60 12 12)"/><rect x="10.2" y="4" width="3.6" height="16" rx="1.8" transform="rotate(120 12 12)"/></g></svg></span><p id="amChatTxt"><b>Salut ! Moi c'est Claude.</b> On installe ton studio ensemble, ça prend 10 minutes. Commence par choisir un style.</p><button type="button" class="am-go" id="amGo">Continuer</button></div>
+   </div>
+  </div>
+ </div>
+</div></section>
+
+<section class="block" id="demo"><div class="wrap">
+ <div class="kwrap"><span class="kicker rv">La démo</span></div>
+ <h2 class="rv">Une vidéo complète, <span class="grad-o">générée par l'appli.</span></h2>
+ <p class="lead2 rv">Démonstration du fonctionnement du système — pas une promesse de revenus.</p>
+ <div class="demogrid">
+  <div class="trio rv">
+   <div class="tphone l"><div class="scr"><img src="assets/premium/style-anime.jpg" alt="Dessin animé"><span class="tbadge">Dessin animé</span><div class="tcap">Elle regardait la maison depuis 3 jours…</div></div></div>
+   <div class="tphone c"><div class="scr"><video src="assets/demo_fr.mp4" autoplay muted loop playsinline preload="auto"></video></div></div>
+   <div class="tphone r"><div class="scr"><img src="assets/premium/style-cartoon.jpg" alt="Cartoon 2D"><span class="tbadge">Cartoon 2D</span><div class="tcap">Milo n'aurait jamais dû ouvrir cette boîte</div></div></div>
+  </div>
+  <div class="rv">
+   <ul class="featlist"><li><span class="ck">✓</span><span><b>Le script s'écrit tout seul</b> — accroche, histoire et cliffhanger, en français et en anglais.</span></li><li><span class="ck">✓</span><span><b>La voix est intégrée</b> — générée en local par l'appli, aucun service vocal à payer.</span></li><li><span class="ck">✓</span><span><b>Sous-titres brûlés + fichier SRT</b> — propres, au rythme de la voix.</span></li><li><span class="ck">✓</span><span><b>Montage automatique</b> — scènes enchaînées, export 1080×1920 prêt à poster.</span></li></ul>
+   <div class="glass weekcard"><h3>Semaine type du système</h3><div class="ws">Une vidéo par jour, postée toute seule sur tes comptes.</div><div class="week"><div><b>✓</b>L</div><div><b>✓</b>M</div><div><b>✓</b>M</div><div><b>✓</b>J</div><div><b>✓</b>V</div><div><b>✓</b>S</div><div><b>✓</b>D</div></div></div>
+  </div>
+ </div>
+</div></section>
+
+<section class="block" id="preuve" style="padding-top:10px"><div class="wrap">
+ <div class="kwrap"><span class="kicker rv">La preuve</span></div>
+ <h2 class="rv">Le système, <span class="grad-o">en captures.</span></h2>
+ <div class="carwrap rv">
+  <div class="carstage" id="carStage">
+   <div class="carcard">
+    <div class="carhead"><span>← Ton studio</span><span class="mode">Aperçu</span></div>
+    <div class="cartabs"><span class="on">Tout</span><span class="">Roblox</span><span class="">Anime</span><span class="">Cartoon 2D</span></div><div class="dash-meta"><span>Indicateurs clés</span><span class="pers"><span>28 jours</span><span>Décembre</span><span class="on">2026</span></span></div>
+    <div class="dash-stat"><div class="lab">Vidéos générées</div><div class="num2">6 <i>↑</i></div><div class="sub2">dans ton appli — FR + EN, prêtes à poster</div></div>
+    <div style="padding-top:12px"><div class="srcrow"><span class="nm">Histoires Roblox</span><span class="tr"><i style="width:33%"></i></span><b>33%</b></div><div class="srcrow"><span class="nm">Dessin animé</span><span class="tr"><i style="width:33%"></i></span><b>33%</b></div><div class="srcrow"><span class="nm">Cartoon 2D</span><span class="tr"><i style="width:33%"></i></span><b>33%</b></div></div>
+   </div>
+   <div class="carcard"><div class="carimgwrap"><img class="cardimg" src="assets/premium/dashboard2.jpg" alt="Ton studio"><span class="carimgtitle">Ton studio — tes vidéos</span></div></div>
+   <div class="carcard">
+    <div class="carhead"><span>← Publications</span><span class="mode">Aperçu</span></div>
+    <div class="cartabs"><span class="on">Tout</span><span class="">Roblox</span><span class="">Anime</span><span class="">Cartoon 2D</span></div><div class="dash-meta"><span>Indicateurs clés</span><span class="pers"><span>28 jours</span><span>Décembre</span><span class="on">2026</span></span></div>
+    <div class="dash-stat"><div class="lab">Payloads prêts</div><div class="num2">6 <i>↑</i></div><div class="sub2">générés automatiquement pour chaque vidéo</div></div>
+    <div style="padding-top:14px"><div class="srcrow"><span class="nm">TikTok</span><span class="tr"><i style="width:100%"></i></span><b>6 ✓</b></div><div class="srcrow"><span class="nm">Instagram</span><span class="tr"><i style="width:100%"></i></span><b>6 ✓</b></div><div class="srcrow"><span class="nm">YouTube Shorts</span><span class="tr"><i style="width:100%"></i></span><b>6 ✓</b></div></div>
+   </div>
+   <div class="carcard">
+    <div class="carhead"><span>← Contenu du package</span><span class="mode">Job #1</span></div>
+    <div style="padding-top:10px"><div class="filerow"><b>video_fr.mp4</b><span><span class="sz">349 Ko</span><span class="ck2">✓</span></span></div><div class="filerow"><b>subtitles_fr.srt</b><span><span class="sz">1,1 Ko</span><span class="ck2">✓</span></span></div><div class="filerow"><b>script_fr.txt</b><span><span class="sz">745 o</span><span class="ck2">✓</span></span></div><div class="filerow"><b>storyboard_fr.json</b><span><span class="sz">1,7 Ko</span><span class="ck2">✓</span></span></div><div class="filerow"><b>publish_payload.json</b><span><span class="sz">407 o</span><span class="ck2">✓</span></span></div><div class="filerow"><b>package.zip</b><span><span class="sz">897 Ko</span><span class="ck2">✓</span></span></div></div>
+   </div>
+  </div>
+  <div class="carnav"><button type="button" class="carrow" id="carPrev" aria-label="Précédent">‹</button><span><b id="carCount">1 / 4</b> · glisse pour voir la suivante</span><button type="button" class="carrow" id="carNext" aria-label="Suivant">›</button></div>
+  <p class="caption" style="text-align:center">Captures réelles de l'appli ToonMatic et des vidéos qu'elle génère, FR + EN.</p>
+ </div>
+</div></section>
+
+<section class="block" id="offre" style="padding-top:10px"><div class="wrap">
+ <div class="kwrap"><span class="kicker rv">L'offre</span></div>
+ <h2 class="rv">Tout ce qu'il te faut, <span class="grad-o">en une fois.</span></h2>
+ <div class="pricewrap">
+  <span class="fdec d-star"><svg viewBox="0 0 24 24" width="44" height="44"><path fill="#ffb547" d="M12 1.8l3.1 6.9 7.5.7-5.6 5 1.7 7.3L12 18.1l-6.7 3.6L7 14.4l-5.6-5 7.5-.7z"/></svg></span><span class="fdec d-ball"></span><span class="fdec d-ring"></span><span class="fdec d-cube"></span><img class="fdec d-cloud" src="assets/premium/cloud_cut.png" alt="">
+  <span class="pdec p-chest"></span>
+  <span class="pdec p-grass"><span class="pixblock" style="right:6px;top:-47px;width:44px;height:44px"><i></i><i></i></span></span>
+  <span class="pdec p-cloudplat"></span>
+  <div class="pricecard rv">
+  <div class="pc-top"><b>ToonMatic · l'appli + la méthode</b><span class="life">À VIE</span></div>
+  <div class="pc-price"><span class="big">29 €</span><span class="oldprice">79 €</span><span class="once">paiement unique</span></div>
+  <div class="pc-note">Prix de lancement jusqu'au 31 décembre, ensuite 79 €.</div>
+  <ul class="inclist"><li><span class="ck">✓</span><span><b>L'appli ToonMatic</b>, prête à installer sur Mac et Windows</span></li><li><span class="ck">✓</span><span><b>3 modules vidéo</b> : installer, choisir ton style, lancer tes vidéos, avec le guide de démarrage et les guides Claude inclus</span></li><li><span class="ck">✓</span><span><b>Les styles prêts à l'emploi</b> : Histoires Roblox, dessin animé, cartoon 2D</span></li><li><span class="ck">✓</span><span><b>Les mises à jour du kit</b>, incluses à vie</span></li><li><span class="ck">✓</span><span><b>Mon aide perso</b> jusqu'à ta première vidéo publiée : tu m'écris, je t'aide écran par écran</span></li></ul>
+  <div class="gift">
+   <div class="gift-top"><span class="gt"><span class="giftic"><svg viewBox="0 0 24 24" width="19" height="19"><path fill="#fff" d="M4 9h16v11a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V9zm8 12V9H8v12h4zm6-12v12h-4V9h4zM12 8c-2.8 0-5-1.2-5-3.1C7 3.2 8.4 2 10 2c1 .1 1.8.8 2 2 .2-1.2 1-1.9 2-2 1.6 0 3 1.2 3 2.9C17 6.8 14.8 8 12 8z"/></svg></span>En cadeau</span><span class="giftprice"><s>97 €</s>0 €</span></div>
+   <ul><li><b>10 styles de dessin</b> et leurs prompts prêts à copier</li><li><b>3 skills Claude</b> pour travailler plus vite</li><li><b>30 hooks testés</b> FR/EN pour démarrer</li></ul>
+  </div>
+  <a class="btn btn-orange btn-buy" href="#" data-checkout>Je prends ToonMatic · 29 €</a>
+  <div class="pc-micro">Paiement sécurisé · Accès immédiat · Mac et Windows</div>
+ </div>
+ </div>
+ <div class="honest rv"><b>Honnêtement :</b> le seul abonnement indispensable, c'est Claude Pro (environ 20 €/mois). La voix est intégrée dans l'appli — aucun service vocal à payer. Le connecteur de publication inclus démarre gratuitement sur Instagram et YouTube Shorts. Les résultats ne sont pas garantis : ils dépendent de ta niche et de ta régularité.</div>
+</div></section>
+
+<section class="block" id="faq" style="padding-top:10px"><div class="wrap">
+ <div class="kwrap"><span class="kicker rv">Tes questions</span></div>
+ <h2 class="rv">Oui, mais…</h2>
+ <div class="faq rv"><details><summary>Je n'y connais rien en tech.</summary><p>Tu n'écris pas une ligne de code. Tu glisses le fichier dans Claude, tu écris « installe-moi », et c'est Claude qui installe tout, clic par clic, en 10 minutes. Si ça bloque quand même, tu m'écris et je t'aide moi-même jusqu'à ce que ça tourne.</p></details><details><summary>Je peux le faire tout seul avec Claude ?</summary><p>Oui. C'est même ce que je te montre tous les jours. Mais compte 3 à 4 h par vidéo, et il m'a fallu des centaines d'essais pour tout régler. Ici, c'est déjà réglé : 5 minutes le soir, et ça publie tout seul.</p></details><details><summary>Mes vidéos vont faire « IA bâclée » ?</summary><p>Non. Chaque style est réglé une fois pour toutes, et chaque vidéo est contrôlée image par image avant de partir.</p></details><details><summary>Il faut payer d'autres abonnements ?</summary><p>Claude Pro (environ 20 €/mois) est le seul indispensable. La voix est générée en local par l'appli — aucun service vocal à payer. Pour publier automatiquement sur TikTok, le connecteur inclus propose une formule payante : je te le dis franchement, pour Instagram et YouTube tu peux démarrer gratuitement.</p></details><details><summary>Je dois montrer mon visage ?</summary><p>Jamais. Ce sont des vidéos animées ; toi, tu ne montres que ton écran.</p></details><details><summary>Et si je bloque ?</summary><p>Le support installation est inclus jusqu'à ta première vidéo publiée. Et si, en suivant les étapes avec mon aide, ton système ne publie pas ta première vidéo sous 7 jours, tu es remboursé sur demande.</p></details></div>
+</div></section>
+
+<section class="final"><div class="wrap">
+ <h2 class="rv">Tes vidéos peuvent tourner <span class="grad-o">dès ce soir.</span></h2>
+ <div class="rv" style="margin-top:24px"><a class="btn btn-orange" href="#offre" data-checkout>Je lance mes vidéos — 29 €</a></div>
+</div></section>
+</main>
+<footer><div class="wrap">
+ <span class="logo" style="font-size:20px">toonmatic<span class="dot">.</span></span>
+ <div class="flinks"><a href="#">Mentions légales</a><a href="#">Conditions de vente</a><a href="#">Confidentialité</a><a href="#">CGU</a></div>
+ <p>Résultats non garantis. Les vidéos présentées sont des démonstrations du système, pas une promesse de gain.</p><p style="margin-top:8px">© 2026 ToonMatic</p>
+</div></footer>
+<div class="sticky" id="stickyCta"><span>ToonMatic · l'appli</span><a class="btn btn-orange" href="#offre">Je découvre</a></div>
+<script>
+const LANG=(document.documentElement.lang||"fr").slice(0,2);
+const CHECKOUT_URL = LANG==="en" ? "/checkout/en" : "/checkout/fr"; // backend -> Whop (config toonmatic-server/.env)
+document.querySelectorAll("[data-checkout]").forEach(a=>{ a.href=CHECKOUT_URL; });
+// Compte à rebours lancement (31 décembre, 23:59:59 heure locale)
+const END=new Date("2026-12-31T23:59:59").getTime();
+const pad=n=>String(n).padStart(2,"0");
+function tick(){
+  let d=Math.max(0,END-Date.now()); if(d===0){d=0;}
+  const j=Math.floor(d/864e5), h=Math.floor(d/36e5)%24, m=Math.floor(d/6e4)%60, s=Math.floor(d/1e3)%60;
+  const set=(id,v)=>{const e=document.getElementById(id); if(e) e.firstChild.textContent=v;};
+  set("cdJ",j); set("cdH",pad(h)); set("cdM",pad(m)); set("cdS",pad(s));
+}
+tick(); setInterval(tick,1000);
+// Nav qui se colle en haut après la barre de lancement
+const sticky=document.getElementById("stickyCta");
+addEventListener("scroll",()=>{
+  document.body.classList.toggle("scrolled",scrollY>56);
+  sticky.classList.toggle("show",scrollY>650);
+},{passive:true});
+// Révélations
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add("on")}),{threshold:.08});
+document.querySelectorAll(".rv").forEach(el=>io.observe(el));
+// Mockup appli : clic sur un style -> sélection + bulle Claude mise à jour
+const chatTxt=document.getElementById("amChatTxt");
+// Carrousel Preuve
+const carCards=[...document.querySelectorAll(".carcard")]; let ci=0;
+function setCar(n){ ci=(n+carCards.length)%carCards.length;
+  carCards.forEach((c,i)=>{ const d=i-ci; c.style.zIndex=10-Math.abs(d); c.style.opacity=d===0?"1":".45";
+    c.style.transform=`translateX(-50%) translateX(${d*46}px) translateY(${Math.abs(d)*10}px) scale(${1-Math.abs(d)*.05})`; });
+  const cnt=document.getElementById("carCount"); if(cnt) cnt.textContent=(ci+1)+" / "+carCards.length; }
+document.getElementById("carPrev")?.addEventListener("click",()=>setCar(ci-1));
+document.getElementById("carNext")?.addEventListener("click",()=>setCar(ci+1));
+const stage=document.getElementById("carStage"); let sx=null;
+stage?.addEventListener("pointerdown",e=>sx=e.clientX);
+stage?.addEventListener("pointerup",e=>{ if(sx===null) return; const dx=e.clientX-sx; if(Math.abs(dx)>42) setCar(ci+(dx<0?1:-1)); sx=null; });
+setCar(0);
+document.querySelectorAll(".am-style").forEach(c=>c.addEventListener("click",()=>{
+  document.querySelectorAll(".am-style").forEach(x=>x.classList.remove("on")); c.classList.add("on");
+  if(chatTxt) chatTxt.innerHTML=c.dataset.chat;
+}));
+</script>
+</body>
+</html>
